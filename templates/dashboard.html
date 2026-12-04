@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Secure Password Manager{% endblock %}
+{% block body %}
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">🛡️ <span>Secure Password<br>Manager</span></div>
+    <a class="active" href="{{ url_for('dashboard') }}">⌂ &nbsp; Dashboard</a>
+    <a href="#vault">🔑 &nbsp; My Vault</a><a href="{{ url_for('settings') }}">⚙ &nbsp; Settings</a>
+    <form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-link">⇥ &nbsp; Logout</button></form>
+    <div class="sidebar-bottom">🔐<br>Your Security,<br>Your Priority</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><span></span><strong>Hello, {{ full_name }}!</strong></header>
+    <section class="welcome-banner"><h1>Welcome to Your Password Vault!</h1><p>Store, manage and access your passwords securely.</p></section>
+    <div class="stats-grid">
+      <div class="stat-card"><span>🔑</span><div><strong id="credential-count">0</strong><small>Total Credentials</small></div></div>
+      <div class="stat-card"><span>🛡️</span><div><strong>Protected</strong><small>Encrypted Vault</small></div></div>
+      <div class="stat-card"><span>🔒</span><div><strong>Private</strong><small>Your account</small></div></div>
+    </div>
+    <section class="panel">
+      <h2>＋ Add New Credential</h2>
+      <form id="credential-form" class="credential-form">
+        <div><label>Website / App</label><input class="form-control" id="website" placeholder="e.g. https://google.com" required maxlength="255"></div>
+        <div><label>Username / Email</label><input class="form-control" id="username" placeholder="Enter username" required maxlength="255"></div>
+        <div><label>Password</label><input class="form-control" id="password" type="password" placeholder="Enter password" required maxlength="2000"></div>
+        <button class="btn btn-primary align-self-end">Save Password</button>
+      </form>
+      <div class="strength-track mt-2"><div id="vault-strength-bar"></div></div><small id="vault-strength-label" class="muted">Password strength</small>
+      <div id="form-message" class="mt-2" role="status"></div>
+    </section>
+    <section class="panel" id="vault">
+      <div class="vault-heading"><h2>▰ Your Saved Credentials</h2><input id="search" class="form-control search-box" placeholder="Search website..."></div>
+      <div id="credential-list" class="credential-grid"><p class="muted">Loading your vault...</p></div>
+    </section>
+    <footer class="footer-tip">💡 Use a unique, strong password for every account. Keep your master password safe.</footer>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

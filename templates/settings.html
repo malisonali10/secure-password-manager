@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Settings | Secure Password Manager{% endblock %}
+{% block body %}
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">🛡️ <span>Secure Password<br>Manager</span></div>
+    <a href="{{ url_for('dashboard') }}">⌂ &nbsp; Dashboard</a><a href="{{ url_for('dashboard') }}#vault">🔑 &nbsp; My Vault</a>
+    <a class="active" href="{{ url_for('settings') }}">⚙ &nbsp; Settings</a>
+    <form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-link">⇥ &nbsp; Logout</button></form>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><a href="{{ url_for('dashboard') }}">← Back to dashboard</a><strong>Account Settings</strong></header>
+    <section class="welcome-banner"><h1>Account Settings</h1><p>Manage your account information.</p></section>
+    <section class="panel settings-panel">
+      <h2>Profile Information</h2>
+      <p><strong>Name:</strong> {{ user.full_name }}</p><p><strong>Email:</strong> {{ user.email }}</p>
+      <hr><h2>Security Tips</h2>
+      <ul><li>Use a long, unique master password.</li><li>Never share your master password.</li><li>Log out when using a shared computer.</li></ul>
+      <p class="muted">This learning project does not yet include password reset or two-factor authentication.</p>
+    </section>
+  </main>
+</div>
+{% endblock %}
